@@ -1,0 +1,93 @@
+--> Paths in Servlets
+
+Introduction:-
+
+In Java Servlets, paths are used to map client requests (URLs) to specific servlets.
+Paths help the web container identify which servlet should process a particular request.
+Proper use of servlet paths makes web applications organized, flexible, and easy to maintain.
+
+
+What is a Servlet Path:-
+
+A servlet path is the part of the URL that is used to match a request to a servlet.
+Servlet paths are defined either using annotations or deployment descriptors (web.xml).
+
+Types of Paths in Servlets:-
+
+
+1. Context Path
+
+The context path represents the name of the web application.
+
+It is unique for each application deployed on the server.
+
+It helps distinguish one application from another.
+
+Example:
+If application name is MyApp, then context path is /MyApp.
+
+2. Servlet Path
+
+Servlet path indicates the mapping of the servlet.
+
+It identifies which servlet handles the request.
+
+Defined during servlet configuration.
+
+Example:
+/login, /register
+
+3. Path Info
+
+Path info is the extra information added after the servlet path.
+
+Used to pass additional data in the URL.
+
+Mostly used in REST-style URLs.
+
+Example:
+/product/view, /user/delete
+
+4. Absolute Path
+
+Absolute path starts with /.
+
+It is always resolved from the root of the web application.
+
+Commonly used in servlet mapping and redirection.
+
+5. Relative Path
+
+Relative path does not start with /.
+
+It is resolved based on the current location.
+
+Mostly used in JSP navigation.
+
+
+
+PathDemoServlet.java:-
+
+
+import java.io.IOException;
+import javax.servlet.ServletException;
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+
+@WebServlet("/demo/*")
+public class PathDemoServlet extends HttpServlet {
+
+    protected void doGet(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+
+        response.setContentType("text/html");
+
+        response.getWriter().println("<h2>Servlet Paths Example</h2>");
+        response.getWriter().println("<p>Context Path : " + request.getContextPath() + "</p>");
+        response.getWriter().println("<p>Servlet Path : " + request.getServletPath() + "</p>");
+        response.getWriter().println("<p>Path Info : " + request.getPathInfo() + "</p>");
+    }
+}
+
